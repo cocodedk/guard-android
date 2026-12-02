@@ -1,0 +1,9 @@
+{
+  "skillOverrides": {
+    "android-setup": "on",
+    "fdroid-release": "on",
+    "llms-txt": "on",
+    "wcag-accessibility-audit": "on",
+    "project-skill-trim": "off"
+  }
+}
