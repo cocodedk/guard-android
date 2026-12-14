@@ -60,7 +60,7 @@ data class Change(val what: InUse, val inUse: Boolean)
 | inuse_channel | Mikrofon og kamera | Microphone and camera |
 | inuse_mic_title | En app bruger mikrofonen | An app is using the microphone |
 | inuse_camera_title | En app bruger kameraet | An app is using the camera |
-| inuse_text | Android viser ikke Guard hvilken app. Træk ned fra toppen og tryk på den grønne prik for at se den. | Android doesn't tell Guard which app. Swipe down from the top and tap the green dot to see it. |
+| inuse_text | Android viser ikke Guard hvilken app. På Android 12 og nyere kan du trække ned fra toppen og trykke på den grønne prik for at se den. | Android doesn't tell Guard which app. On Android 12 and later, swipe down from the top and tap the green dot to see it. |
 | inuse_note | Mens beskyttelsen er slået til, giver Guard besked med et lille ikon øverst på skærmen, når en app bruger mikrofonen eller kameraet. | While protection is on, Guard shows a small icon at the top of the screen when an app uses the microphone or camera. |
 
 `inuse_note` is shown on the microphone and camera pages, under the intro (`SensorTexts.note`).
@@ -72,6 +72,9 @@ None added. `POST_NOTIFICATIONS` is already asked for at start (spec 01).
 ## Limits (stated, not solved)
 
 - Only while protection is on.
+- The green dot exists on Android 12 and later only; the notice says so.
+- `mic_limit` and `camera_limit` say Guard cannot see **which** app, since it now sees **that** one is used.
+- `start()` first cancels any notice a killed process left behind.
 - No app name.
 - Phone calls, the voice assistant, video calls and face unlock also use the microphone or camera and
   will show the notice too.

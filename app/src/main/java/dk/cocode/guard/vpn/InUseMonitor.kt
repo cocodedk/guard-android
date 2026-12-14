@@ -35,6 +35,7 @@ class InUseMonitor(private val context: Context) {
     fun start() {
         if (watch != null) return
         watch = InUseWatch()
+        InUse.entries.forEach { cancelInUse(context, it) } // a notice left by a killed process
         audio.registerAudioRecordingCallback(audioCallback, handler)
         cameras.registerAvailabilityCallback(cameraCallback, handler)
         report(watch?.microphone(audio.activeRecordingConfigurations.size)) // a recording already running

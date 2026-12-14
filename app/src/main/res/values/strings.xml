@@ -108,14 +108,14 @@
     <string name="sensor_dot_title">Se det, når det sker</string>
     <string name="mic_dot">På Android 12 og nyere viser Android en grøn prik øverst på skærmen, når en app bruger mikrofonen. Træk ned fra toppen af skærmen for at se hvilken app. Træk ned en gang til for at finde knappen, der slår mikrofonen fra for alle apps.</string>
     <string name="sensor_privacy">Åbn Androids indstillinger for privatliv</string>
-    <string name="mic_limit">Guard kan ikke selv slå mikrofonen fra eller se, hvornår den bruges; det kan kun Android.</string>
+    <string name="mic_limit">Guard kan ikke selv slå mikrofonen fra eller se, hvilken app der bruger den; det kan kun Android.</string>
     <string name="action_camera">Hvilke apps må bruge kameraet?</string>
     <string name="camera_title">Kameraet</string>
     <string name="camera_intro">Disse apps har lov til at bruge kameraet. Det betyder ikke, at de filmer. Tryk på Åbn indstillinger ved en app for at tage kameraet fra den, hvis den ikke har brug for det.</string>
     <string name="camera_none">Ingen af de apps, Guard kan se, har lov til at bruge kameraet.</string>
     <string name="camera_open_spoken">Åbn indstillinger for %1$s, hvor du kan slå kameraet fra</string>
     <string name="camera_dot">På Android 12 og nyere viser Android en grøn prik øverst på skærmen, når en app bruger kameraet. Træk ned fra toppen af skærmen for at se hvilken app. Træk ned en gang til for at finde knappen, der slår kameraet fra for alle apps.</string>
-    <string name="camera_limit">Guard kan ikke selv slå kameraet fra eller se, hvornår det bruges; det kan kun Android.</string>
+    <string name="camera_limit">Guard kan ikke selv slå kameraet fra eller se, hvilken app der bruger det; det kan kun Android.</string>
     <string name="action_location">Hvilke apps må se, hvor du er?</string>
     <string name="location_title">Placering</string>
     <string name="location_intro">Disse apps har lov til at se, hvor telefonen er, præcist eller omtrentligt. Det betyder ikke, at de gør det. Tryk på Åbn indstillinger ved en app for at tage placeringen fra den, hvis den ikke har brug for den.</string>
@@ -126,7 +126,7 @@
     <string name="inuse_channel">Mikrofon og kamera</string>
     <string name="inuse_mic_title">En app bruger mikrofonen</string>
     <string name="inuse_camera_title">En app bruger kameraet</string>
-    <string name="inuse_text">Android viser ikke Guard hvilken app. Træk ned fra toppen og tryk på den grønne prik for at se den.</string>
+    <string name="inuse_text">Android viser ikke Guard hvilken app. På Android 12 og nyere kan du trække ned fra toppen og trykke på den grønne prik for at se den.</string>
     <string name="inuse_note">Mens beskyttelsen er slået til, giver Guard besked med et lille ikon øverst på skærmen, når en app bruger mikrofonen eller kameraet.</string>
     <string name="card_auto_start_title">Start automatisk</string>
     <string name="card_auto_start_body">Vil du have Guard til at starte, når telefonen tænder, og blive ved med at køre? Tryk på \"Åbn VPN-indstillinger\", tryk på tandhjulet ved Guard, og slå \"Altid aktiveret VPN\" til.</string>

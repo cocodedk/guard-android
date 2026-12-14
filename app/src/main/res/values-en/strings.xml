@@ -105,14 +105,14 @@
     <string name="sensor_dot_title">See it when it happens</string>
     <string name="mic_dot">On Android 12 and later, a green dot appears at the top of the screen when an app uses the microphone. Swipe down from the top of the screen to see which app. Swipe down once more to find the button that turns the microphone off for all apps.</string>
     <string name="sensor_privacy">Open Android\'s privacy settings</string>
-    <string name="mic_limit">Guard can\'t turn the microphone off or see when it is used; only Android can.</string>
+    <string name="mic_limit">Guard can\'t turn the microphone off or see which app is using it; only Android can.</string>
     <string name="action_camera">Which apps may use the camera?</string>
     <string name="camera_title">The camera</string>
     <string name="camera_intro">These apps are allowed to use the camera. That does not mean they are filming. Tap Open settings next to an app to take the camera away from it if it doesn\'t need it.</string>
     <string name="camera_none">None of the apps Guard can see may use the camera.</string>
     <string name="camera_open_spoken">Open settings for %1$s, where you can turn off the camera</string>
     <string name="camera_dot">On Android 12 and later, a green dot appears at the top of the screen when an app uses the camera. Swipe down from the top of the screen to see which app. Swipe down once more to find the button that turns the camera off for all apps.</string>
-    <string name="camera_limit">Guard can\'t turn the camera off or see when it is used; only Android can.</string>
+    <string name="camera_limit">Guard can\'t turn the camera off or see which app is using it; only Android can.</string>
     <string name="action_location">Which apps may see where you are?</string>
     <string name="location_title">Location</string>
     <string name="location_intro">These apps are allowed to see where the phone is, precisely or roughly. That does not mean they are doing it. Tap Open settings next to an app to take location away from it if it doesn\'t need it.</string>
@@ -123,7 +123,7 @@
     <string name="inuse_channel">Microphone and camera</string>
     <string name="inuse_mic_title">An app is using the microphone</string>
     <string name="inuse_camera_title">An app is using the camera</string>
-    <string name="inuse_text">Android doesn\'t tell Guard which app. Swipe down from the top and tap the green dot to see it.</string>
+    <string name="inuse_text">Android doesn\'t tell Guard which app. On Android 12 and later, swipe down from the top and tap the green dot to see it.</string>
     <string name="inuse_note">While protection is on, Guard shows a small icon at the top of the screen when an app uses the microphone or camera.</string>
     <string name="card_auto_start_title">Start automatically</string>
     <string name="card_auto_start_body">Want Guard to start when the phone turns on and keep running? Tap \"Open VPN settings\", tap the gear next to Guard, and turn on \"Always-on VPN\".</string>
