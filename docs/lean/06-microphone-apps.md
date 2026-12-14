@@ -78,9 +78,9 @@ The count and list are not a live region. A home-screen outlined button `action_
 |---|---|---|
 | action_mic | Hvilke apps må bruge mikrofonen? | Which apps may use the microphone? |
 | mic_title | Mikrofonen | The microphone |
-| mic_intro | Disse apps har lov til at bruge mikrofonen. Det betyder ikke, at de lytter. Tryk på Åbn indstillinger ved en app for at tage mikrofonen fra den, hvis den ikke har brug for den. | These apps are allowed to use the microphone. That does not mean they are listening. Tap Open settings next to an app to take the microphone away from it if it doesn't need it. |
+| mic_intro | Disse apps har lov til at bruge mikrofonen. Det betyder ikke, at de lytter. Listen viser kun apps med et ikon på startskærmen; den fulde liste finder du i Androids indstillinger for privatliv nedenfor. Tryk på Åbn indstillinger ved en app for at tage mikrofonen fra den, hvis den ikke har brug for den. | These apps are allowed to use the microphone. That does not mean they are listening. Only apps with an icon on the home screen are shown; find the full list in Android's privacy settings below. Tap Open settings next to an app to take the microphone away from it if it doesn't need it. |
 | mic_loading | Finder apps … | Finding apps … |
-| mic_none | Ingen af dine apps har lov til at bruge mikrofonen. | None of your apps may use the microphone. |
+| mic_none | Ingen af de apps, Guard kan se, har lov til at bruge mikrofonen. Tjek den fulde liste i Androids indstillinger for privatliv nedenfor. | None of the apps Guard can see may use the microphone. Check the full list in Android's privacy settings below. |
 | mic_count | Apps med lov: %1$d | Apps allowed: %1$d |
 | mic_open | Åbn indstillinger | Open settings |
 | mic_open_spoken | Åbn indstillinger for %1$s, hvor du kan slå mikrofonen fra | Open settings for %1$s, where you can turn off the microphone |

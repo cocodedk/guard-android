@@ -95,9 +95,9 @@
     <string name="notif_stopped_title">Protection has stopped</string>
     <string name="action_mic">Which apps may use the microphone?</string>
     <string name="mic_title">The microphone</string>
-    <string name="mic_intro">These apps are allowed to use the microphone. That does not mean they are listening. Tap Open settings next to an app to take the microphone away from it if it doesn\'t need it.</string>
+    <string name="mic_intro">These apps are allowed to use the microphone. That does not mean they are listening. Only apps with an icon on the home screen are shown; find the full list in Android\'s privacy settings below. Tap Open settings next to an app to take the microphone away from it if it doesn\'t need it.</string>
     <string name="mic_loading">Finding apps …</string>
-    <string name="mic_none">None of your apps may use the microphone.</string>
+    <string name="mic_none">None of the apps Guard can see may use the microphone. Check the full list in Android\'s privacy settings below.</string>
     <string name="mic_count">Apps allowed: %1$d</string>
     <string name="mic_open">Open settings</string>
     <string name="mic_open_spoken">Open settings for %1$s, where you can turn off the microphone</string>

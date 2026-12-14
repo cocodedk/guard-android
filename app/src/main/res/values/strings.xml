@@ -98,9 +98,9 @@
     <string name="notif_stopped_title">Beskyttelsen er stoppet</string>
     <string name="action_mic">Hvilke apps må bruge mikrofonen?</string>
     <string name="mic_title">Mikrofonen</string>
-    <string name="mic_intro">Disse apps har lov til at bruge mikrofonen. Det betyder ikke, at de lytter. Tryk på Åbn indstillinger ved en app for at tage mikrofonen fra den, hvis den ikke har brug for den.</string>
+    <string name="mic_intro">Disse apps har lov til at bruge mikrofonen. Det betyder ikke, at de lytter. Listen viser kun apps med et ikon på startskærmen; den fulde liste finder du i Androids indstillinger for privatliv nedenfor. Tryk på Åbn indstillinger ved en app for at tage mikrofonen fra den, hvis den ikke har brug for den.</string>
     <string name="mic_loading">Finder apps …</string>
-    <string name="mic_none">Ingen af dine apps har lov til at bruge mikrofonen.</string>
+    <string name="mic_none">Ingen af de apps, Guard kan se, har lov til at bruge mikrofonen. Tjek den fulde liste i Androids indstillinger for privatliv nedenfor.</string>
     <string name="mic_count">Apps med lov: %1$d</string>
     <string name="mic_open">Åbn indstillinger</string>
     <string name="mic_open_spoken">Åbn indstillinger for %1$s, hvor du kan slå mikrofonen fra</string>
