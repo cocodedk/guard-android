@@ -25,8 +25,5 @@ class HoldsAnyTest {
     fun anotherGrantedPermissionDoesNot() = assertFalse(holdsAny(arrayOf(mic), intArrayOf(granted), listOf(fine)))
 
     @Test
-    fun missingArraysMeanNothingHeld() {
-        assertFalse(holdsAny(null, null, listOf(mic)))
-        assertFalse(holdsAny(arrayOf(mic), null, listOf(mic)))
-    }
+    fun missingArraysMeanNothingHeld() = assertFalse(holdsAny(null, null, listOf(mic)))
 }

@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
 /** The sensors whose permitted apps Guard lists; an app is listed when it holds any of the permissions. */
@@ -24,7 +25,7 @@ suspend fun appsAllowed(context: Context, sensor: Sensor): List<PermittedApp> = 
     val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
     val apps = pm.queryIntentActivities(launcher, 0)
         .distinctBy { it.activityInfo.packageName } // one permission read per app, not per launcher icon
-        .filter { holds(pm, it.activityInfo.packageName, sensor) }
+        .filter { ensureActive(); holds(pm, it.activityInfo.packageName, sensor) } // stops when the page pauses
         .map { PermittedApp(it.loadLabel(pm).toString(), it.activityInfo.packageName) }
     sortedApps(apps, context.packageName)
 }
@@ -39,7 +40,7 @@ private fun holds(pm: PackageManager, pkg: String, sensor: Sensor): Boolean = tr
 /** True when any of [permissions] is among [requested] with its [flags] entry marked granted. */
 internal fun holdsAny(requested: Array<String>?, flags: IntArray?, permissions: List<String>): Boolean {
     if (requested == null || flags == null) return false
-    return requested.indices.any { i ->
-        requested[i] in permissions && flags.getOrElse(i) { 0 } and PackageInfo.REQUESTED_PERMISSION_GRANTED != 0
+    return requested.zip(flags.toList()).any { (permission, flag) ->
+        permission in permissions && flag and PackageInfo.REQUESTED_PERMISSION_GRANTED != 0
     }
 }

@@ -15,7 +15,7 @@ import dk.cocode.guard.R
 import dk.cocode.guard.ui.fx.CondensedText
 import dk.cocode.guard.ui.theme.GuardColors
 
-// The building blocks every page below the home screen shares.
+// Text building blocks the home screen sections and the pages below it share.
 
 /** The back button, then the page title as a heading. */
 @Composable
@@ -28,13 +28,14 @@ fun PageHeader(@StringRes title: Int, onBack: () -> Unit) {
     )
 }
 
+/** A section heading; on a page it keeps 24dp above it, inside a panel pass a plain [Modifier]. */
 @Composable
-fun SectionTitle(@StringRes title: Int) = CondensedText(
+fun SectionTitle(@StringRes title: Int, modifier: Modifier = Modifier.padding(top = 24.dp)) = CondensedText(
     text = stringResource(title),
     style = MaterialTheme.typography.titleMedium,
     color = GuardColors.Cyan,
     spacing = 3.sp,
-    modifier = Modifier.padding(top = 24.dp).semantics { heading() },
+    modifier = modifier.semantics { heading() },
 )
 
 @Composable

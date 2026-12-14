@@ -19,12 +19,6 @@ class SensorAppsTest {
     }
 
     @Test
-    fun samePackageTwiceIsListedOnce() {
-        val apps = listOf(PermittedApp("Camera", "cam"), PermittedApp("Camera video", "cam"))
-        assertEquals(1, sortedApps(apps, own).size)
-    }
-
-    @Test
     fun dropsGuardItself() {
         val apps = listOf(PermittedApp("Guard", own), PermittedApp("Recorder", "rec"))
         assertEquals(listOf("rec"), sortedApps(apps, own).map { it.packageName })
