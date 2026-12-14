@@ -62,6 +62,7 @@ fun HomeScreen(
     onAction: (HomeAction) -> Unit,
     onCardAction: (HomeCard) -> Unit,
     onAbout: () -> Unit,
+    onMic: () -> Unit,
 ) {
     val ui = homeUi(state, notificationsAllowed)
     val tone = ui.statusTone.color()
@@ -89,6 +90,6 @@ fun HomeScreen(
         if (ui.showCounter) DashboardSection(state)
         if (ui.showRecent) RecentBlocksSection(state.recentBlocks)
         PrimaryAction(ui.primaryAction, onAction)
-        PromisesSection(onAbout)
+        PromisesSection(onAbout, onMic)
     }
 }

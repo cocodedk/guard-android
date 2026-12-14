@@ -96,4 +96,16 @@
     <string name="notif_protected_text">Farlige sider og reklamer blokeres.</string>
     <string name="notif_action_stop">Stop beskyttelse</string>
     <string name="notif_stopped_title">Beskyttelsen er stoppet</string>
+    <string name="action_mic">Hvilke apps må bruge mikrofonen?</string>
+    <string name="mic_title">Mikrofonen</string>
+    <string name="mic_intro">Disse apps har lov til at bruge mikrofonen. Det betyder ikke, at de lytter. Tryk på Åbn indstillinger ved en app for at tage mikrofonen fra den, hvis den ikke har brug for den.</string>
+    <string name="mic_loading">Finder apps …</string>
+    <string name="mic_none">Ingen af dine apps har lov til at bruge mikrofonen.</string>
+    <string name="mic_count">Apps med lov: %1$d</string>
+    <string name="mic_open">Åbn indstillinger</string>
+    <string name="mic_open_spoken">Åbn indstillinger for %1$s, hvor du kan slå mikrofonen fra</string>
+    <string name="mic_dot_title">Se det, når det sker</string>
+    <string name="mic_dot">På Android 12 og nyere viser Android en grøn prik øverst på skærmen, når en app bruger mikrofonen. Træk ned fra toppen af skærmen for at se hvilken app. Træk ned en gang til for at finde knappen, der slår mikrofonen fra for alle apps.</string>
+    <string name="mic_privacy">Åbn Androids indstillinger for privatliv</string>
+    <string name="mic_limit">Guard kan ikke selv slå mikrofonen fra eller se, hvornår den bruges; det kan kun Android. Apps uden ikon på startskærmen er ikke med på listen.</string>
 </resources>

@@ -38,7 +38,7 @@ private val promises = listOf(
  * decorative because the words carry the meaning.
  */
 @Composable
-fun PromisesSection(onAbout: () -> Unit) {
+fun PromisesSection(onAbout: () -> Unit, onMic: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(
             modifier = Modifier.fillMaxWidth().neonPanel(GuardColors.Cyan).padding(16.dp),
@@ -58,6 +58,7 @@ fun PromisesSection(onAbout: () -> Unit) {
                 color = GuardColors.OnNightQuiet,
             )
         }
+        OutlinedAction(R.string.action_mic, onMic)
         OutlinedAction(R.string.action_about, onAbout)
     }
 }

@@ -57,7 +57,7 @@ fixed heights, same neon look as the About page.
 
 Top to bottom:
 
-1. Back button (`mic_back`), then the heading `mic_title` (`heading()`).
+1. Back button (the existing `action_back`), then the heading `mic_title` (`heading()`).
 2. `mic_intro`.
 3. While loading: `mic_loading`. When none: `mic_none`. Otherwise the count `mic_count`, then one
    row per app: the label as text, and an outlined button `mic_open` (≥ 48dp) whose spoken label is
@@ -78,19 +78,18 @@ The count and list are not a live region. A home-screen outlined button `action_
 |---|---|---|
 | action_mic | Hvilke apps må bruge mikrofonen? | Which apps may use the microphone? |
 | mic_title | Mikrofonen | The microphone |
-| mic_back | Tilbage | Back |
-| mic_intro | Disse apps har lov til at bruge mikrofonen. Det betyder ikke, at de lytter. Fjern lov fra de apps, der ikke har brug for den. | These apps are allowed to use the microphone. That does not mean they are listening. Take it away from apps that don't need it. |
+| mic_intro | Disse apps har lov til at bruge mikrofonen. Det betyder ikke, at de lytter. Tryk på Åbn indstillinger ved en app for at tage mikrofonen fra den, hvis den ikke har brug for den. | These apps are allowed to use the microphone. That does not mean they are listening. Tap Open settings next to an app to take the microphone away from it if it doesn't need it. |
 | mic_loading | Finder apps … | Finding apps … |
 | mic_none | Ingen af dine apps har lov til at bruge mikrofonen. | None of your apps may use the microphone. |
-| mic_count | %1$d apps har lov | %1$d apps are allowed |
-| mic_open | Fjern lov | Remove access |
-| mic_open_spoken | Åbn indstillinger for %1$s og fjern mikrofonen | Open settings for %1$s and remove the microphone |
+| mic_count | Apps med lov: %1$d | Apps allowed: %1$d |
+| mic_open | Åbn indstillinger | Open settings |
+| mic_open_spoken | Åbn indstillinger for %1$s, hvor du kan slå mikrofonen fra | Open settings for %1$s, where you can turn off the microphone |
 | mic_dot_title | Se det, når det sker | See it when it happens |
-| mic_dot | Når en app bruger mikrofonen, viser Android en grøn prik øverst på skærmen. Træk ned fra toppen for at se hvilken app. Under hurtigindstillinger kan du slå mikrofonen helt fra. | When an app uses the microphone, Android shows a green dot at the top of the screen. Swipe down from the top to see which app. In Quick Settings you can turn the microphone off completely. |
+| mic_dot | På Android 12 og nyere viser Android en grøn prik øverst på skærmen, når en app bruger mikrofonen. Træk ned fra toppen af skærmen for at se hvilken app. Træk ned en gang til for at finde knappen, der slår mikrofonen fra for alle apps. | On Android 12 and later, a green dot appears at the top of the screen when an app uses the microphone. Swipe down from the top of the screen to see which app. Swipe down once more to find the button that turns the microphone off for all apps. |
 | mic_privacy | Åbn Androids indstillinger for privatliv | Open Android's privacy settings |
 | mic_limit | Guard kan ikke selv slå mikrofonen fra eller se, hvornår den bruges; det kan kun Android. Apps uden ikon på startskærmen er ikke med på listen. | Guard can't turn the microphone off or see when it is used; only Android can. Apps without an icon on the home screen are not on this list. |
 
-`mic_count` becomes a `<plurals>` resource (one / other) in both languages.
+`mic_count` puts the number after a colon, so it needs no plural forms.
 
 ## Permissions
 
@@ -109,23 +108,23 @@ None added. `RECORD_AUDIO` is **not** requested: Guard only reads which apps hol
 ## Files
 
 - `mic/MicApps.kt` (new, Android-free), `mic/MicAccess.kt` (new).
-- `ui/MicScreen.kt` (new), `ui/HomeScreen.kt` or `ui/PromisesSection.kt` (the `action_mic` button,
-  wherever `action_about` lives), `MainActivity.kt` (the `Screen` enum, the opener intents),
+- `ui/MicScreen.kt` (new), `ui/PromisesSection.kt` (the `action_mic` button, above `action_about`),
+  `ui/HomeScreen.kt` (passes it on), `MainActivity.kt` (the `Screen` enum, the opener intents),
   `res/values/strings.xml`, `res/values-en/strings.xml`.
 - `README.md`, `llms.txt`, store texts under `fastlane/` and `website/`: sweep for the feature list
   only after the owner approves the wording.
 
 ## Acceptance tests (JVM, offline)
 
-- `mic/MicAppsTest`: `sortsByLabelIgnoringCase`; `samePackageTwiceIsListedOnce`; `dropsGuardItself`;
-  `emptyInEmptyOut`.
-- `ui/` (wherever the home button's model is tested): `micButtonShownInEveryState`.
+- `mic/MicAppsTest`: `sortsByLabelIgnoringCase`; `sameLabelIsOrderedByPackage`;
+  `samePackageTwiceIsListedOnce`; `dropsGuardItself`; `emptyInEmptyOut`.
+- The home button sits in `PromisesSection`, which every state shows, so it needs no state test.
 - `ContrastTest` unchanged and passing. `./gradlew buildSmoke --no-daemon` is the gate.
 
 ## Checked by hand on the owner's phone (not part of the gate)
 
 With TalkBack: open the page from home; the count matches Android's own Settings → Privacy →
-Permission manager → Microphone list for launcher apps; "Fjern lov" on one app opens its app-info
+Permission manager → Microphone list for launcher apps; "Åbn indstillinger" on one app opens its app-info
 page; remove the microphone there, go back, and the app is gone from the list; the privacy button
 opens Android's privacy page; 200% font size wraps without clipping.
 
