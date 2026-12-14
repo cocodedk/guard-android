@@ -17,15 +17,18 @@ data class SensorTexts(
 
 fun sensorTexts(sensor: Sensor): SensorTexts = when (sensor) {
     Sensor.Microphone -> SensorTexts(
-        R.string.action_mic, R.string.mic_title, R.string.mic_intro, R.string.mic_none,
-        R.string.mic_open_spoken, R.string.mic_dot, R.string.mic_limit,
+        action = R.string.action_mic, title = R.string.mic_title, intro = R.string.mic_intro,
+        none = R.string.mic_none, openSpoken = R.string.mic_open_spoken, dot = R.string.mic_dot,
+        limit = R.string.mic_limit,
     )
     Sensor.Camera -> SensorTexts(
-        R.string.action_camera, R.string.camera_title, R.string.camera_intro, R.string.camera_none,
-        R.string.camera_open_spoken, R.string.camera_dot, R.string.camera_limit,
+        action = R.string.action_camera, title = R.string.camera_title, intro = R.string.camera_intro,
+        none = R.string.camera_none, openSpoken = R.string.camera_open_spoken, dot = R.string.camera_dot,
+        limit = R.string.camera_limit,
     )
     Sensor.Location -> SensorTexts(
-        R.string.action_location, R.string.location_title, R.string.location_intro, R.string.location_none,
-        R.string.location_open_spoken, R.string.location_dot, R.string.location_limit,
+        action = R.string.action_location, title = R.string.location_title, intro = R.string.location_intro,
+        none = R.string.location_none, openSpoken = R.string.location_open_spoken, dot = R.string.location_dot,
+        limit = R.string.location_limit,
     )
 }

@@ -14,16 +14,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.BackHandler
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import dk.cocode.guard.sensor.PermittedApp
 import dk.cocode.guard.sensor.Sensor
-import dk.cocode.guard.sensor.appsAllowed
 import dk.cocode.guard.notify.alertsAllowed
 import dk.cocode.guard.ui.AboutLink
 import dk.cocode.guard.ui.AboutScreen
@@ -38,20 +35,9 @@ import dk.cocode.guard.vpn.GuardVpnService
 import dk.cocode.guard.vpn.ProtectionRepository
 import dk.cocode.guard.vpn.ProtectionStatus
 import java.util.Locale
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-
-private enum class Screen(val sensor: Sensor? = null) {
-    Home, About, Microphone(Sensor.Microphone), Camera(Sensor.Camera), Location(Sensor.Location),
-}
 
 class MainActivity : ComponentActivity() {
     private val notificationsAllowed = mutableStateOf(true)
-
-    // Null while loading or off the page. Read again on every resume: the owner may come back from
-    // settings with a permission taken away from an app.
-    private val sensorApps = mutableStateOf<List<PermittedApp>?>(null)
-    private val resumes = mutableIntStateOf(0)
 
     // The answer does not block starting: the VPN consent comes next either way.
     private val notificationPermission =
@@ -71,19 +57,19 @@ class MainActivity : ComponentActivity() {
         val version = packageManager.getPackageInfo(packageName, 0).let { versionLine(it.versionName.orEmpty(), it.longVersionCode) }
         setContent {
             val state by ProtectionRepository.state.collectAsState()
-            var screen by rememberSaveable { mutableStateOf(Screen.Home) }
-            BackHandler(enabled = screen != Screen.Home) { screen = Screen.Home }
-            LaunchedEffect(screen, resumes.intValue) { sensorApps.value = screen.sensor?.let { loadApps(it) } }
-            val home = { screen = Screen.Home }
+            var showAbout by rememberSaveable { mutableStateOf(false) }
+            var sensor by rememberSaveable { mutableStateOf<Sensor?>(null) }
+            val home = { showAbout = false; sensor = null }
+            BackHandler(enabled = showAbout || sensor != null, onBack = home)
             GuardTheme {
-                val sensor = screen.sensor
+                val shown = sensor
                 when {
-                    sensor != null -> SensorScreen(sensor, sensorApps.value, ::openAppSettings, ::openPrivacySettings, home)
-                    screen == Screen.About -> AboutScreen(version, ::openLink, home)
+                    shown != null -> SensorScreen(shown, ::openAppSettings, ::openPrivacySettings, home)
+                    showAbout -> AboutScreen(version, ::openLink, home)
                     else -> HomeScreen(
                         state, notificationsAllowed.value, ::onAction, ::onCardAction,
-                        onAbout = { screen = Screen.About },
-                        onSensor = { s -> screen = Screen.entries.first { it.sensor == s } },
+                        onAbout = { showAbout = true },
+                        onSensor = { sensor = it },
                     )
                 }
             }
@@ -101,7 +87,6 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         notificationsAllowed.value = alertsAllowed(this)
-        resumes.intValue++
         // Back from settings, lockdown, Private DNS or Always-on may have changed under a running tunnel.
         if (ProtectionRepository.state.value.status == ProtectionStatus.Protected) {
             startService(GuardVpnService.recheckIntent(this))
@@ -141,9 +126,6 @@ class MainActivity : ComponentActivity() {
             else -> Unit
         }
     }
-
-    private suspend fun loadApps(sensor: Sensor): List<PermittedApp> =
-        withContext(Dispatchers.IO) { appsAllowed(this@MainActivity, sensor) }
 
     private fun openAppSettings(app: PermittedApp) = openSettings(
         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", app.packageName, null)),

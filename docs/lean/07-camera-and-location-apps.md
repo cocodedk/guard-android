@@ -17,12 +17,19 @@ differ.
   `Microphone` (`RECORD_AUDIO`), `Camera` (`CAMERA`) and `Location` (`ACCESS_FINE_LOCATION`,
   `ACCESS_COARSE_LOCATION`). An app is listed when it holds **any** of the sensor's permissions, so
   an app with only approximate location is listed too. `appsAllowed(context, sensor)` replaces
-  `appsWithMicAllowed`.
-- `ui/MicScreen.kt` becomes `ui/SensorScreen.kt`, taking the `Sensor`; `ui/SensorTexts.kt` maps each
-  sensor to its strings. The shared strings are renamed `sensor_loading`, `sensor_count`,
-  `sensor_open`, `sensor_dot_title`, `sensor_privacy`.
+  `appsWithMicAllowed`; it is a `suspend` function that does its own reading on `Dispatchers.IO`,
+  and reads each package's permissions once even when it has several launcher icons. The grant
+  check, `holdsAny`, takes plain arrays so a JVM test covers it.
+- `ui/MicScreen.kt` becomes `ui/SensorScreen.kt`, taking the `Sensor`. It reads its own list, and
+  reads it again on every resume (`LifecycleResumeEffect`), keeping the old list meanwhile. The apps
+  sit in one panel. `ui/SensorTexts.kt` maps each sensor to its strings. The shared strings are
+  renamed `sensor_loading`, `sensor_count`, `sensor_open`, `sensor_dot_title`, `sensor_privacy`.
+  `sensor_partial` holds the "only home-screen apps, full list in Android's settings" sentence,
+  shown under the intro on every page, so the `_intro`, `_none` and `_limit` strings no longer repeat it.
+- `ui/PageText.kt` holds what About and the sensor pages share: `PageHeader`, `SectionTitle`, `Body`
+  and `QuietText`.
 - `PromisesSection` shows one button per `Sensor`, in enum order, above `action_about`.
-  `MainActivity`'s `Screen` gets `Microphone`, `Camera` and `Location`, each carrying its `Sensor`.
+  `MainActivity` keeps `showAbout` and adds `sensor: Sensor?` (null on the home screen).
 
 ## Strings (Danish / English)
 
@@ -42,7 +49,8 @@ The exact strings are in `res/values/strings.xml` and `res/values-en/strings.xml
 
 ## Tests
 
-`sensor/SensorAppsTest` (spec 06's five cases, renamed). `buildSmoke` is the gate.
+`sensor/SensorAppsTest` (spec 06's five cases, renamed) and `sensor/HoldsAnyTest` (granted,
+not granted, any of several, another permission, missing arrays). `buildSmoke` is the gate.
 
 ## Checked by hand on the owner's phone
 
