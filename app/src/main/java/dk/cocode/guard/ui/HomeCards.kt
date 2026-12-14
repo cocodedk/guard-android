@@ -32,6 +32,8 @@ private fun textOf(card: HomeCard) = when (card) {
         CardText(R.string.card_private_dns_title, R.string.card_private_dns_body, R.string.card_private_dns_action)
     HomeCard.AlwaysOn ->
         CardText(R.string.card_always_on_title, R.string.card_always_on_body, R.string.card_vpn_settings_action)
+    HomeCard.AutoStart ->
+        CardText(R.string.card_auto_start_title, R.string.card_auto_start_body, R.string.card_vpn_settings_action)
     HomeCard.NotificationsOff ->
         CardText(R.string.card_notifications_title, R.string.card_notifications_body, R.string.card_notifications_action)
 }
@@ -39,7 +41,7 @@ private fun textOf(card: HomeCard) = when (card) {
 /** The border and glow say what the card means; its words say it too. */
 private fun accentOf(card: HomeCard): Color = when (card) {
     HomeCard.NotificationsOff -> GuardColors.Notice
-    HomeCard.AlwaysOn -> GuardColors.Cyan
+    HomeCard.AlwaysOn, HomeCard.AutoStart -> GuardColors.Cyan
     else -> GuardColors.Urgent
 }
 

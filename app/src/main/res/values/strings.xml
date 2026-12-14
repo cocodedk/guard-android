@@ -128,4 +128,6 @@
     <string name="inuse_camera_title">En app bruger kameraet</string>
     <string name="inuse_text">Android viser ikke Guard hvilken app. Træk ned fra toppen og tryk på den grønne prik for at se den.</string>
     <string name="inuse_note">Mens beskyttelsen er slået til, giver Guard besked med et lille ikon øverst på skærmen, når en app bruger mikrofonen eller kameraet.</string>
+    <string name="card_auto_start_title">Start automatisk</string>
+    <string name="card_auto_start_body">Vil du have Guard til at starte, når telefonen tænder, og blive ved med at køre? Tryk på \"Åbn VPN-indstillinger\", tryk på tandhjulet ved Guard, og slå \"Altid aktiveret VPN\" til.</string>
 </resources>

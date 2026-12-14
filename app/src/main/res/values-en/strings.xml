@@ -125,4 +125,6 @@
     <string name="inuse_camera_title">An app is using the camera</string>
     <string name="inuse_text">Android doesn\'t tell Guard which app. Swipe down from the top and tap the green dot to see it.</string>
     <string name="inuse_note">While protection is on, Guard shows a small icon at the top of the screen when an app uses the microphone or camera.</string>
+    <string name="card_auto_start_title">Start automatically</string>
+    <string name="card_auto_start_body">Want Guard to start when the phone turns on and keep running? Tap \"Open VPN settings\", tap the gear next to Guard, and turn on \"Always-on VPN\".</string>
 </resources>

@@ -122,7 +122,7 @@ class MainActivity : ComponentActivity() {
             HomeCard.NotificationsOff -> openSettings(
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
             )
-            HomeCard.AlwaysOn, HomeCard.StoppedLockdown -> openSettings(Intent(Settings.ACTION_VPN_SETTINGS))
+            HomeCard.AlwaysOn, HomeCard.AutoStart, HomeCard.StoppedLockdown -> openSettings(Intent(Settings.ACTION_VPN_SETTINGS))
             else -> Unit
         }
     }

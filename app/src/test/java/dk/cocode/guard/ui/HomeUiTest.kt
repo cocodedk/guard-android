@@ -60,7 +60,7 @@ class HomeUiTest {
         assertEquals(R.string.status_protected, ui.statusText)
         assertEquals(Tone.Ok, ui.statusTone)
         assertEquals(R.string.detail_protected, ui.detailText)
-        assertEquals(emptyList<HomeCard>(), ui.cards)
+        assertEquals(listOf(HomeCard.AutoStart), ui.cards)
         assertEquals(HomeAction.Stop, ui.primaryAction)
         assertTrue(ui.showCounter)
     }
@@ -104,9 +104,19 @@ class HomeUiTest {
     }
 
     @Test
+    fun autoStartOfferedOnlyWhenProtectedWithoutAlwaysOn() {
+        assertEquals(listOf(HomeCard.AutoStart), ui(ProtectionStatus.Protected).cards)
+        assertFalse(HomeCard.AutoStart in ui(ProtectionStatus.Protected, alwaysOn = true).cards)
+        assertFalse(HomeCard.AutoStart in ui(ProtectionStatus.Off).cards)
+    }
+
+    @Test
     fun notificationsCardWhenRefused() {
         assertEquals(listOf(HomeCard.NotificationsOff), ui(ProtectionStatus.Off, notifications = false).cards)
-        assertEquals(listOf(HomeCard.NotificationsOff), ui(ProtectionStatus.Protected, notifications = false).cards)
+        assertEquals(
+            listOf(HomeCard.NotificationsOff, HomeCard.AutoStart),
+            ui(ProtectionStatus.Protected, notifications = false).cards,
+        )
         assertEquals(emptyList<HomeCard>(), ui(ProtectionStatus.Off, notifications = true).cards)
     }
 
