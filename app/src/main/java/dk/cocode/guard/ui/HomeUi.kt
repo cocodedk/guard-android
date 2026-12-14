@@ -10,7 +10,7 @@ import dk.cocode.guard.vpn.StopReason
 enum class Tone { Ok, Notice, Urgent }
 
 enum class HomeCard {
-    PermissionRefused, StoppedRevoked, StoppedLockdown, StoppedPrivateDns, StoppedError, AlwaysOn, NotificationsOff,
+    PermissionRefused, StoppedRevoked, StoppedLockdown, StoppedPrivateDns, StoppedError, AlwaysOn, NotificationsOff, AutoStart,
 }
 
 enum class HomeAction { Start, Starting, Stop, StartAgain, TryAgain, None }
@@ -44,7 +44,8 @@ fun homeUi(state: ProtectionState, notificationsAllowed: Boolean): HomeUi {
             statusText = R.string.status_protected,
             statusTone = Tone.Ok,
             detailText = R.string.detail_protected,
-            cards = listOfNotNull(HomeCard.AlwaysOn.takeIf { state.alwaysOn }) + notificationsCard,
+            // Once Always-on is set, its card replaces the offer to start automatically.
+            cards = if (state.alwaysOn) listOf(HomeCard.AlwaysOn) + notificationsCard else notificationsCard + HomeCard.AutoStart,
             primaryAction = if (state.alwaysOn) HomeAction.None else HomeAction.Stop,
             showCounter = true,
             addressLists = state.addressLists,

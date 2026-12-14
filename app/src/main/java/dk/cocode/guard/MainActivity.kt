@@ -19,6 +19,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import dk.cocode.guard.sensor.PermittedApp
+import dk.cocode.guard.sensor.Sensor
 import dk.cocode.guard.notify.alertsAllowed
 import dk.cocode.guard.ui.AboutLink
 import dk.cocode.guard.ui.AboutScreen
@@ -27,6 +29,7 @@ import dk.cocode.guard.ui.versionLine
 import dk.cocode.guard.ui.HomeAction
 import dk.cocode.guard.ui.HomeCard
 import dk.cocode.guard.ui.HomeScreen
+import dk.cocode.guard.ui.SensorScreen
 import dk.cocode.guard.ui.theme.GuardTheme
 import dk.cocode.guard.vpn.GuardVpnService
 import dk.cocode.guard.vpn.ProtectionRepository
@@ -55,12 +58,19 @@ class MainActivity : ComponentActivity() {
         setContent {
             val state by ProtectionRepository.state.collectAsState()
             var showAbout by rememberSaveable { mutableStateOf(false) }
-            BackHandler(enabled = showAbout) { showAbout = false }
+            var sensor by rememberSaveable { mutableStateOf<Sensor?>(null) }
+            val home = { showAbout = false; sensor = null }
+            BackHandler(enabled = showAbout || sensor != null, onBack = home)
             GuardTheme {
-                if (showAbout) {
-                    AboutScreen(version, ::openLink) { showAbout = false }
-                } else {
-                    HomeScreen(state, notificationsAllowed.value, ::onAction, ::onCardAction) { showAbout = true }
+                val shown = sensor
+                when {
+                    shown != null -> SensorScreen(shown, ::openAppSettings, ::openPrivacySettings, home)
+                    showAbout -> AboutScreen(version, ::openLink, home)
+                    else -> HomeScreen(
+                        state, notificationsAllowed.value, ::onAction, ::onCardAction,
+                        onAbout = { showAbout = true },
+                        onSensor = { sensor = it },
+                    )
                 }
             }
         }
@@ -112,10 +122,16 @@ class MainActivity : ComponentActivity() {
             HomeCard.NotificationsOff -> openSettings(
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
             )
-            HomeCard.AlwaysOn, HomeCard.StoppedLockdown -> openSettings(Intent(Settings.ACTION_VPN_SETTINGS))
+            HomeCard.AlwaysOn, HomeCard.AutoStart, HomeCard.StoppedLockdown -> openSettings(Intent(Settings.ACTION_VPN_SETTINGS))
             else -> Unit
         }
     }
+
+    private fun openAppSettings(app: PermittedApp) = openSettings(
+        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", app.packageName, null)),
+    )
+
+    private fun openPrivacySettings() = openSettings(Intent(Settings.ACTION_PRIVACY_SETTINGS), Intent(Settings.ACTION_SETTINGS))
 
     // Opens the first intent some activity handles.
     private fun openSettings(vararg intents: Intent) {

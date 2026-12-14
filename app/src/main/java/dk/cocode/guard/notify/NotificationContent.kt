@@ -1,6 +1,7 @@
 package dk.cocode.guard.notify
 
 import dk.cocode.guard.R
+import dk.cocode.guard.sensor.InUse
 import dk.cocode.guard.vpn.ProtectionState
 import dk.cocode.guard.vpn.ProtectionStatus
 import dk.cocode.guard.vpn.StopReason
@@ -30,4 +31,12 @@ fun alertBody(reason: StopReason): Int = when (reason) {
     StopReason.Lockdown -> R.string.card_lockdown_body
     StopReason.PrivateDns -> R.string.card_private_dns_body
     StopReason.Error -> R.string.card_error_body
+}
+
+/** The in-use notice: the icon shows which sensor, and the title says it in words. */
+data class InUseContent(val title: Int, val icon: Int)
+
+fun inUseContent(what: InUse) = when (what) {
+    InUse.Microphone -> InUseContent(R.string.inuse_mic_title, R.drawable.ic_inuse_mic)
+    InUse.Camera -> InUseContent(R.string.inuse_camera_title, R.drawable.ic_inuse_camera)
 }

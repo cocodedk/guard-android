@@ -15,12 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import dk.cocode.guard.R
-import dk.cocode.guard.ui.fx.CondensedText
+import dk.cocode.guard.sensor.Sensor
 import dk.cocode.guard.ui.fx.neonPanel
 import dk.cocode.guard.ui.theme.GuardColors
 
@@ -38,26 +36,17 @@ private val promises = listOf(
  * decorative because the words carry the meaning.
  */
 @Composable
-fun PromisesSection(onAbout: () -> Unit) {
+fun PromisesSection(onAbout: () -> Unit, onSensor: (Sensor) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(
             modifier = Modifier.fillMaxWidth().neonPanel(GuardColors.Cyan).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            CondensedText(
-                text = stringResource(R.string.promise_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = GuardColors.Cyan,
-                spacing = 3.sp,
-                modifier = Modifier.semantics { heading() },
-            )
+            SectionTitle(R.string.promise_title, Modifier)
             promises.forEach { Promise(it) }
-            Text(
-                text = stringResource(R.string.promise_limit),
-                style = MaterialTheme.typography.bodyMedium,
-                color = GuardColors.OnNightQuiet,
-            )
+            QuietText(R.string.promise_limit)
         }
+        Sensor.entries.forEach { sensor -> OutlinedAction(sensorTexts(sensor).action, { onSensor(sensor) }) }
         OutlinedAction(R.string.action_about, onAbout)
     }
 }
