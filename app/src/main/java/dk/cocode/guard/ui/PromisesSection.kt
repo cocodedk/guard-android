@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dk.cocode.guard.R
+import dk.cocode.guard.sensor.Sensor
 import dk.cocode.guard.ui.fx.CondensedText
 import dk.cocode.guard.ui.fx.neonPanel
 import dk.cocode.guard.ui.theme.GuardColors
@@ -38,7 +39,7 @@ private val promises = listOf(
  * decorative because the words carry the meaning.
  */
 @Composable
-fun PromisesSection(onAbout: () -> Unit, onMic: () -> Unit) {
+fun PromisesSection(onAbout: () -> Unit, onSensor: (Sensor) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(
             modifier = Modifier.fillMaxWidth().neonPanel(GuardColors.Cyan).padding(16.dp),
@@ -58,7 +59,7 @@ fun PromisesSection(onAbout: () -> Unit, onMic: () -> Unit) {
                 color = GuardColors.OnNightQuiet,
             )
         }
-        OutlinedAction(R.string.action_mic, onMic)
+        Sensor.entries.forEach { sensor -> OutlinedAction(sensorTexts(sensor).action, { onSensor(sensor) }) }
         OutlinedAction(R.string.action_about, onAbout)
     }
 }

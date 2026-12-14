@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dk.cocode.guard.R
+import dk.cocode.guard.sensor.Sensor
 import dk.cocode.guard.ui.fx.CondensedText
 import dk.cocode.guard.ui.fx.NeonScreen
 import dk.cocode.guard.ui.fx.StatusOrb
@@ -62,7 +63,7 @@ fun HomeScreen(
     onAction: (HomeAction) -> Unit,
     onCardAction: (HomeCard) -> Unit,
     onAbout: () -> Unit,
-    onMic: () -> Unit,
+    onSensor: (Sensor) -> Unit,
 ) {
     val ui = homeUi(state, notificationsAllowed)
     val tone = ui.statusTone.color()
@@ -90,6 +91,6 @@ fun HomeScreen(
         if (ui.showCounter) DashboardSection(state)
         if (ui.showRecent) RecentBlocksSection(state.recentBlocks)
         PrimaryAction(ui.primaryAction, onAction)
-        PromisesSection(onAbout, onMic)
+        PromisesSection(onAbout, onSensor)
     }
 }

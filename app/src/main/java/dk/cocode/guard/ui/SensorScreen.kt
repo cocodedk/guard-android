@@ -1,5 +1,6 @@
 package dk.cocode.guard.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,45 +16,53 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dk.cocode.guard.R
-import dk.cocode.guard.mic.MicApp
+import dk.cocode.guard.sensor.PermittedApp
+import dk.cocode.guard.sensor.Sensor
 import dk.cocode.guard.ui.fx.CondensedText
 import dk.cocode.guard.ui.fx.NeonScreen
 import dk.cocode.guard.ui.fx.neonPanel
 import dk.cocode.guard.ui.theme.GuardColors
 
 /**
- * The apps Android allows to use the microphone, each with a way to take that away. [apps] is null
- * while the list is being read. Guard only lists and opens settings; it never blocks the microphone.
+ * The apps Android allows to use [sensor], each with a way to take that away. [apps] is null while
+ * the list is being read. Guard only lists and opens settings; it never blocks the sensor.
  */
 @Composable
-fun MicScreen(apps: List<MicApp>?, onOpenApp: (MicApp) -> Unit, onPrivacy: () -> Unit, onBack: () -> Unit) {
+fun SensorScreen(
+    sensor: Sensor,
+    apps: List<PermittedApp>?,
+    onOpenApp: (PermittedApp) -> Unit,
+    onPrivacy: () -> Unit,
+    onBack: () -> Unit,
+) {
+    val texts = sensorTexts(sensor)
     NeonScreen {
         OutlinedAction(R.string.action_back, onBack)
         CondensedText(
-            text = stringResource(R.string.mic_title),
+            text = stringResource(texts.title),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.semantics { heading() },
         )
-        Body(stringResource(R.string.mic_intro))
+        Body(stringResource(texts.intro))
         when {
-            apps == null -> Body(stringResource(R.string.mic_loading))
-            apps.isEmpty() -> Body(stringResource(R.string.mic_none))
+            apps == null -> Body(stringResource(R.string.sensor_loading))
+            apps.isEmpty() -> Body(stringResource(texts.none))
             else -> {
-                Body(stringResource(R.string.mic_count, apps.size))
-                apps.forEach { MicAppRow(it) { onOpenApp(it) } }
+                Body(stringResource(R.string.sensor_count, apps.size))
+                apps.forEach { AppRow(it, texts.openSpoken) { onOpenApp(it) } }
             }
         }
         CondensedText(
-            text = stringResource(R.string.mic_dot_title),
+            text = stringResource(R.string.sensor_dot_title),
             style = MaterialTheme.typography.titleMedium,
             color = GuardColors.Cyan,
             spacing = 3.sp,
             modifier = Modifier.padding(top = 24.dp).semantics { heading() },
         )
-        Body(stringResource(R.string.mic_dot))
-        OutlinedAction(R.string.mic_privacy, onPrivacy)
+        Body(stringResource(texts.dot))
+        OutlinedAction(R.string.sensor_privacy, onPrivacy)
         Text(
-            text = stringResource(R.string.mic_limit),
+            text = stringResource(texts.limit),
             style = MaterialTheme.typography.bodyMedium,
             color = GuardColors.OnNightQuiet,
         )
@@ -65,13 +74,13 @@ private fun Body(text: String) = Text(text, style = MaterialTheme.typography.bod
 
 // The label and the button are two TalkBack stops; the button says which app it opens.
 @Composable
-private fun MicAppRow(app: MicApp, onOpen: () -> Unit) {
-    val spoken = stringResource(R.string.mic_open_spoken, app.label)
+private fun AppRow(app: PermittedApp, @StringRes openSpoken: Int, onOpen: () -> Unit) {
+    val spoken = stringResource(openSpoken, app.label)
     Column(
         modifier = Modifier.fillMaxWidth().neonPanel(GuardColors.Cyan).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Body(app.label)
-        OutlinedAction(R.string.mic_open, onOpen, Modifier.semantics { contentDescription = spoken })
+        OutlinedAction(R.string.sensor_open, onOpen, Modifier.semantics { contentDescription = spoken })
     }
 }
