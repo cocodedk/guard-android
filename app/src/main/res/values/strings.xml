@@ -123,4 +123,9 @@
     <string name="location_open_spoken">Åbn indstillinger for %1$s, hvor du kan slå placering fra</string>
     <string name="location_dot">Når en app bruger placeringen, viser Android et lille placeringsikon øverst på skærmen. Træk ned fra toppen af skærmen to gange for at finde knappen, der slår placering fra for alle apps.</string>
     <string name="location_limit">Guard kan ikke selv slå placering fra eller se, hvornår den bruges; det kan kun Android. En app med internet kan stadig gætte groft, hvor du er, ud fra din internetforbindelse.</string>
+    <string name="inuse_channel">Mikrofon og kamera</string>
+    <string name="inuse_mic_title">En app bruger mikrofonen</string>
+    <string name="inuse_camera_title">En app bruger kameraet</string>
+    <string name="inuse_text">Android viser ikke Guard hvilken app. Træk ned fra toppen og tryk på den grønne prik for at se den.</string>
+    <string name="inuse_note">Mens beskyttelsen er slået til, giver Guard besked med et lille ikon øverst på skærmen, når en app bruger mikrofonen eller kameraet.</string>
 </resources>

@@ -37,6 +37,7 @@ fun SensorScreen(sensor: Sensor, onOpenApp: (PermittedApp) -> Unit, onPrivacy: (
         PageHeader(texts.title, onBack)
         Body(texts.intro)
         Body(R.string.sensor_partial)
+        texts.note?.let { Body(it) }
         when {
             apps == null -> Body(R.string.sensor_loading)
             apps.isEmpty() -> Body(texts.none)

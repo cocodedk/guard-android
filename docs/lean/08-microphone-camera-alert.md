@@ -52,8 +52,7 @@ data class Change(val what: InUse, val inUse: Boolean)
 - The small icon is a microphone (`ic_inuse_mic`) or a camera (`ic_inuse_camera`): white vector
   drawables, 24dp, as Android requires for a status-bar icon. Its meaning is also in the title's words.
 - One notification per sensor, with fixed ids. It is posted when that sensor's use starts and
-  cancelled when the use ends or protection stops. Tapping it opens Guard's page for that sensor
-  (spec 06/07).
+  cancelled when the use ends or protection stops. Tapping it opens Guard.
 - The owner can turn the channel off in Android's notification settings like any other.
 
 | Key | Danish | English |
@@ -62,9 +61,9 @@ data class Change(val what: InUse, val inUse: Boolean)
 | inuse_mic_title | En app bruger mikrofonen | An app is using the microphone |
 | inuse_camera_title | En app bruger kameraet | An app is using the camera |
 | inuse_text | Android viser ikke Guard hvilken app. Træk ned fra toppen og tryk på den grønne prik for at se den. | Android doesn't tell Guard which app. Swipe down from the top and tap the green dot to see it. |
-| inuse_note | Mens beskyttelsen er slået til, giver Guard besked, når en app bruger mikrofonen eller kameraet. | While protection is on, Guard lets you know when an app uses the microphone or camera. |
+| inuse_note | Mens beskyttelsen er slået til, giver Guard besked med et lille ikon øverst på skærmen, når en app bruger mikrofonen eller kameraet. | While protection is on, Guard shows a small icon at the top of the screen when an app uses the microphone or camera. |
 
-`inuse_note` is shown on the microphone and camera pages, under the intro.
+`inuse_note` is shown on the microphone and camera pages, under the intro (`SensorTexts.note`).
 
 ## Permissions
 

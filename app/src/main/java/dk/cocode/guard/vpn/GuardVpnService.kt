@@ -35,6 +35,7 @@ class GuardVpnService : VpnService() {
     private var names: BlockList? = null
     private var routes = RouteSet(emptyMap())
     private var refusals = Refusals()
+    private val inUse by lazy { InUseMonitor(this) }
     private val updates by lazy { AddressListUpdates(AddressListStore(File(filesDir, "iplists"))) }
 
     // True from the first start until protection ends, however it ends.
@@ -62,6 +63,7 @@ class GuardVpnService : VpnService() {
             postAddressNotice(this, number, address, AddressList.entries.first { it.id == listId }.title, app)
         }
         showForeground()
+        inUse.start()
         cannotRunReason()?.let { return stopForOther(it) }
         // Everything here after the list load runs on the main thread with no suspension point, and
         // revocation is also posted to the main thread, so it cannot interleave with startup.
@@ -157,6 +159,7 @@ class GuardVpnService : VpnService() {
         upstream?.stop()
         tunnel?.close()
         updates.cancel()
+        inUse.stop()
         startJob = null
         loop = null
         upstream = null

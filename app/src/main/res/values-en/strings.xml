@@ -120,4 +120,9 @@
     <string name="location_open_spoken">Open settings for %1$s, where you can turn off location</string>
     <string name="location_dot">When an app uses your location, Android shows a small location icon at the top of the screen. Swipe down from the top of the screen twice to find the button that turns location off for all apps.</string>
     <string name="location_limit">Guard can\'t turn location off or see when it is used; only Android can. An app with internet access can still roughly guess where you are from your internet connection.</string>
+    <string name="inuse_channel">Microphone and camera</string>
+    <string name="inuse_mic_title">An app is using the microphone</string>
+    <string name="inuse_camera_title">An app is using the camera</string>
+    <string name="inuse_text">Android doesn\'t tell Guard which app. Swipe down from the top and tap the green dot to see it.</string>
+    <string name="inuse_note">While protection is on, Guard shows a small icon at the top of the screen when an app uses the microphone or camera.</string>
 </resources>
